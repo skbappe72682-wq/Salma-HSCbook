@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salma-HSC Book</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#3f51b5">
+    <style>
+        :root {
+            --primary: #3f51b5;
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --text-color: #222222;
+            --border-color: #e0e0e0;
+            --icon-bg: #eef1f9;
+            --icon-color: #3f51b5;
+        }
+        body.dark-mode {
+            --primary: #5c6bc0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f1f1f1;
+            --border-color: #333333;
+            --icon-bg: #2c2c44;
+            --icon-color: #9fa8da;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 30px;
+        }
+        .header {
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-left { display: flex; align-items: center; gap: 14px; }
+        .menu-btn, .more-btn { background: none; border: none; color: white; cursor: pointer; }
+        .header-title { font-size: 20px; font-weight: 600; }
+
+        /* মেইন গ্রিড */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 16px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 34px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        .icon-box {
+            width: 58px; height: 58px;
+            background-color: var(--icon-bg);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 14px;
+        }
+        .icon-box svg { width: 32px; height: 32px; stroke: var(--icon-color); fill: none; stroke-width: 1.7; }
+        .card-title { font-size: 16px; font-weight: 600; text-align: center; }
+
+        /* ক্রেডিট কার্ড */
+        .credit-card {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            padding: 26px 16px;
+            margin: 18px auto 10px auto;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            max-width: 618px;
+        }
+        .credit-avatar {
+            width: 110px; height: 110px; border-radius: 50%;
+            object-fit: cover; border: 4px solid #2e7d32;
+            margin: 0 auto 14px auto; display: block;
+        }
+        .credit-name { color: #1b5e20; font-size: 22px; font-weight: 700; }
+        .credit-role { color: #666; font-size: 15px; margin-bottom: 12px; }
+        .credit-desc { font-size: 14.5px; margin-bottom: 8px; }
+        .credit-copy { color: #777; font-size: 14px; }
+
+        /* মোডাল */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: none; align-items: flex-end; justify-content: center;
+            z-index: 200;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: var(--card-bg);
+            color: var(--text-color);
+            width: 100%; max-width: 600px; max-height: 92vh;
+            border-radius: 22px 22px 0 0;
+            padding: 20px 16px; overflow-y: auto;
+        }
+        .modal-content.full-height { height: 92vh; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 16px 10px 16px;
+        }
+        .modal-header h3 { font-size: 19px; color: var(--primary); }
+        .close-btn { background: none; border: none; font-size: 26px; color: var(--text-color); cursor: pointer; }
+
+        /* বই সেকশন */
+        .book-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+        .section-label {
+            font-size: 15px; font-weight: 700; color: #1b5e20;
+            margin: 12px 0 8px 2px;
+        }
+        body.dark-mode .section-label { color: #66bb6a; }
+        .subject-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 12px; margin-bottom: 14px;
+        }
+        .subject-card {
+            border: 1.5px solid var(--primary);
+            border-radius: 14px; overflow: hidden;
+            background: var(--card-bg);
+            display: flex; flex-direction: column; align-items: center;
+            cursor: pointer;
+        }
+        .subject-top { width: 100%; padding: 14px 8px; display: flex; justify-content: center; }
+        .subject-circle {
+            width: 64px; height: 64px; border-radius: 50%;
+            background-color: #b9e6dc; color: #102a25;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 21px; font-weight: 700;
+        }
+        .subject-label {
+            width: 100%; padding: 8px 6px; text-align: center;
+            font-size: 13.5px; font-weight: 600;
+            background-color: #a5d6c9; color: #0d221d;
+        }
+
+        /* ================= স্ক্রিনশটের মতো চ্যাপ্টার/টপিক ভিউ ================= */
+        .chapter-view { display: none; flex-direction: column; height: 100%; }
+        .chapter-view.active { display: flex; }
+        .book-list-view.hidden { display: none; }
+
+        .chapter-topbar {
+            background-color: #0b6648;
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+        .back-btn {
+            background: none; border: none; color: white;
+            font-size: 24px; cursor: pointer; line-height: 1;
+        }
+        .chapter-topbar h3 { font-size: 18px; font-weight: 600; }
+        .chapter-topbar p { font-size: 12.5px; opacity: 0.9; }
+
+        .chapter-list {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            background: var(--bg-color);
+        }
+        .topic-pill {
+            display: block;
+            width: 100%;
+            background-color: #7d98a6;
+            color: #ffffff;
+            border: 2px solid #d9534f;
+            border-radius: 999px;
+            padding: 13px 14px;
+            margin-bottom: 14px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            transition: transform 0.12s, background 0.2s;
+        }
+        .topic-pill:active {
+            transform: scale(0.98);
+            background-color: #698594;
+        }
+        .topic-pill.rect {
+            border-radius: 6px;
+        }
+
+        /* টপিক ডিটেইল ও অফলাইন বাটন */
+        .offline-btn {
+            display: block; width: 100%; padding: 11px;
+            background: #2e7d32; color: white;
+            border: none; border-radius: 10px;
+            font-size: 14.5px; font-weight: 600;
+            cursor: pointer; margin-bottom: 10px; text-align: center;
+        }
+        .subject-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 14px; background: var(--icon-bg);
+            margin-bottom: 10px; border-radius: 12px;
+            text-decoration: none; color: var(--text-color); font-weight: 500;
+        }
+        .open-badge {
+            background: var(--primary); color: white;
+            padding: 4px 10px; border-radius: 8px; font-size: 12px;
+            border: none; cursor: pointer;
+        }
+        .delete-btn {
+            background: #c62828; color: white; border: none;
+            padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+        }
+
+        /* GPA ও সেটিংস */
+        .gpa-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .gpa-row select { padding: 8px; border-radius: 8px; width: 48%; background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); }
+        .gpa-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 600; }
+        .gpa-result { margin-top: 15px; padding: 14px; background: var(--icon-bg); border-radius: 12px; text-align: center; font-weight: 700; color: var(--primary); }
+        .setting-item { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" onclick="openModal('settingsModal')">☰</button>
+            <span class="header-title">Salma-HSC Book</span>
+        </div>
+        <button class="more-btn" onclick="openModal('settingsModal')">⋮</button>
+    </header>
+
+    <main class="grid-container">
+        <div class="card" onclick="openModal('guideModal')">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="14" y2="16"></line></svg></div>
+            <span class="card-title">গাইড</span>
+        </div>
+        <div class="card" onclick="openModal('bookModal')">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"></path><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V5z"></path></svg></div>
+            <span class="card-title">বই</span>
+        </div>
+        <div class="card" onclick="openModal('boardModal')">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+            <span class="card-title">বোর্ড প্রশ্ন</span>
+        </div>
+        <div class="card" onclick="openModal('syllabusModal')">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"></rect><line x1="9" y1="10" x2="15" y2="10"></line></svg></div>
+            <span class="card-title">সিলেবাস</span>
+        </div>
+        <div class="card" onclick="openModal('gpaModal')">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><rect x="8" y="6" width="8" height="4"></rect></svg></div>
+            <span class="card-title">GPA ক্যালকুলেটর</span>
+        </div>
+        <div class="card" onclick="openModal('settingsModal')">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+            <span class="card-title">সেটিংস</span>
+        </div>
+    </main>
+
+    <section class="credit-card">
+        <img src="./salma.jpg" alt="Salma Nafiz" class="credit-avatar" onerror="this.src='https://via.placeholder.com/150?text=Salma'">
+        <div class="credit-name">Salma Nafiz</div>
+        <div class="credit-role">Developer & Creator</div>
+        <div class="credit-desc">📒 Salma-HSC Book অ্যাপটি তৈরি ও ডিজাইন করেছেন <strong>Salma Nafiz</strong></div>
+        <div class="credit-copy">© ২০২৬ • Made with ❤️</div>
+    </section>
+
+    <!-- বই মোডাল (মানবিক গ্রুপ + চ্যাপ্টার ভিউ) -->
+    <div class="modal-overlay" id="bookModal">
+        <div class="modal-content full-height">
+            <!-- ১ম ভিউ: সাবজেক্ট লিস্ট -->
+            <div class="book-list-view" id="bookListView">
+                <div class="modal-header">
+                    <h3>এইচ.এস.সি. মানবিক বই (২০২৬)</h3>
+                    <button class="close-btn" onclick="closeModal('bookModal')">&times;</button>
+                </div>
+                <div class="book-body">
+                    <div class="section-label">📌 আবশ্যিক বিষয়</div>
+                    <div class="subject-grid" id="compulsoryGrid"></div>
+
+                    <div class="section-label">📚 মানবিক বিভাগীয় বিষয়</div>
+                    <div class="subject-grid" id="humanitiesGrid"></div>
+                </div>
+            </div>
+
+            <!-- ২য় ভিউ: চ্যাপ্টার/টপিক লিস্ট (স্ক্রিনশটের ডিজাইন) -->
+            <div class="chapter-view" id="chapterView">
+                <div class="chapter-topbar">
+                    <button class="back-btn" onclick="backToBookList()">←</button>
+                    <div>
+                        <h3 id="chapterSubjectName">বাংলা ব্যাকরণ</h3>
+                        <p>২০২৬ সালের নতুন বই</p>
+                    </div>
+                </div>
+                <div class="chapter-list" id="chapterList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- টপিক অ্যাকশন মোডাল -->
+    <div class="modal-overlay" id="topicModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="topicTitle">টপিক</h3>
+                <button class="close-btn" onclick="closeModal('topicModal')">&times;</button>
+            </div>
+            <div id="topicContent"></div>
+        </div>
+    </div>
+
+    <!-- অন্যান্য মোডাল -->
+    <div class="modal-overlay" id="guideModal"><div class="modal-content"><div class="modal-header"><h3>গাইড বই</h3><button class="close-btn" onclick="closeModal('guideModal')">&times;</button></div><div id="guideList"></div></div></div>
+    <div class="modal-overlay" id="boardModal"><div class="modal-content"><div class="modal-header"><h3>বোর্ড প্রশ্ন</h3><button class="close-btn" onclick="closeModal('boardModal')">&times;</button></div><div id="boardList"></div></div></div>
+    <div class="modal-overlay" id="syllabusModal"><div class="modal-content"><div class="modal-header"><h3>সিলেবাস</h3><button class="close-btn" onclick="closeModal('syllabusModal')">&times;</button></div><div id="syllabusList"></div></div></div>
+    <div class="modal-overlay" id="gpaModal"><div class="modal-content"><div class="modal-header"><h3>GPA ক্যালকুলেটর</h3><button class="close-btn" onclick="closeModal('gpaModal')">&times;</button></div><div id="gpaSubjects"></div><button class="gpa-btn" onclick="calculateGPA()">হিসাব করুন</button><div class="gpa-result" id="gpaResult">ফলাফল</div></div></div>
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>সেটিংস</h3><button class="close-btn" onclick="closeModal('settingsModal')">&times;</button></div>
+            <div class="setting-item"><span>ডার্ক মোড</span><input type="checkbox" onchange="document.body.classList.toggle('dark-mode')"></div>
+            <div class="setting-item"><span>অফলাইন স্ট্যাটাস</span><span id="offlineStatus">রেডি ✅</span></div>
+        </div>
+    </div>
+
+    <script>
+        // ================= IndexedDB (অফলাইন PDF সেভ) =================
+        let db;
+        const req = indexedDB.open("SalmaHSC_DB", 1);
+        req.onupgradeneeded = e => {
+            db = e.target.result;
+            if (!db.objectStoreNames.contains("pdfs")) db.createObjectStore("pdfs", { keyPath: "id" });
+        };
+        req.onsuccess = e => { db = e.target.result; };
+
+        function savePDF(id, file, title) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const tx = db.transaction("pdfs", "readwrite");
+                tx.objectStore("pdfs").put({ id, name: file.name, title, data: reader.result });
+                tx.oncomplete = () => { alert("✅ অফলাইনে সেভ হয়েছে!"); openTopic(currentTopic.id, currentTopic.name); };
+            };
+            reader.readAsDataURL(file);
+        }
+        function getPDF(id) {
+            return new Promise(res => {
+                if (!db) return res(null);
+                const r = db.transaction("pdfs", "readonly").objectStore("pdfs").get(id);
+                r.onsuccess = () => res(r.result || null);
+            });
+        }
+        function openOfflinePDF(base64) {
+            const byteString = atob(base64.split(',')[1]);
+            const mime = base64.split(',')[0].split(':')[1].split(';')[0];
+            const ia = new Uint8Array(byteString.length);
+            for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+            window.open(URL.createObjectURL(new Blob([ia], { type: mime })), "_blank");
+        }
+
+        // ================= মানবিক গ্রুপের বিষয় ও চ্যাপ্টার ডাটা =================
+        const compulsorySubjects = [
+            { id: "bangla_grammar", name: "বাংলা ব্যাকরণ", icon: "অ" },
+            { id: "bangla_lit", name: "বাংলা সাহিত্য", icon: "অ" },
+            { id: "english_1st", name: "ইংরেজি (১ম পত্র)", icon: "En" },
+            { id: "english_2nd", name: "ইংরেজি (২য় পত্র)", icon: "En" },
+            { id: "ict", name: "তথ্য ও যোগাযোগ প্রযুক্তি", icon: "ICT" },
+            { id: "islam_edu", name: "ইসলাম শিক্ষা", icon: "🕌" }
+        ];
+
+        const humanitiesSubjects = [
+            { id: "civics", name: "পৌরনীতি ও সুশাসন", icon: "🏛️" },
+            { id: "economics", name: "অর্থনীতি", icon: "📈" },
+            { id: "islam_history", name: "ইসলামের ইতিহাস", icon: "☪️" },
+            { id: "geography", name: "ভূগোল", icon: "🌍" },
+            { id: "logic", name: "যুক্তিবিদ্যা", icon: "📖" },
+            { id: "sociology", name: "সমাজবিজ্ঞান", icon: "🌐" },
+            { id: "history", name: "ইতিহাস", icon: "🕒" },
+            { id: "psychology", name: "মনোবিজ্ঞান", icon: "🧠" },
+            { id: "social_work", name: "সমাজকর্ম", icon: "🤝" },
+            { id: "home_science", name: "গার্হস্থ্য বিজ্ঞান", icon: "👕" },
+            { id: "agriculture", name: "কৃষি শিক্ষা", icon: "🌱" }
+        ];
+
+        // প্রতিটি বইয়ের ভেতরের টপিক (স্ক্রিনশট অনুযায়ী বাংলা ব্যাকরণসহ)
+        const chaptersData = {
+            bangla_grammar: [
+                { id: "bg_1", name: "বাংলা উচ্চারণের নিয়ম", rect: false },
+                { id: "bg_2", name: "বাংলা বানানের নিয়ম", rect: true },
+                { id: "bg_3", name: "বাংলা ভাষার ব্যাকরণিক শ্রেণি", rect: false },
+                { id: "bg_4", name: "বাক্যতত্ত্ব", rect: false },
+                { id: "bg_5", name: "বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", rect: false },
+                { id: "bg_6", name: "পারিভাষিক শব্দ", rect: false },
+                { id: "bg_7", name: "উৎসর্গ, প্রত্যয় ও সমাস", rect: false },
+                { id: "bg_8", name: "দিনলিপি/অভিজ্ঞতা/ভরণ/প্রতিবেদন", rect: false },
+                { id: "bg_9", name: "বৈদ্যুতিন চিঠি/খুদে বার্তা", rect: false },
+                { id: "bg_10", name: "পত্রলিখন", rect: false },
+                { id: "bg_11", name: "আবেদনপত্র লিখন", rect: false },
+                { id: "bg_12", name: "সারাংশ/ভাবসম্প্রসারণ", rect: false },
+                { id: "bg_13", name: "খুদেগল্প রচনা/সংলাপ রচনা", rect: false },
+                { id: "bg_14", name: "প্রবন্ধ রচনা", rect: false }
+            ],
+            bangla_lit: [
+                { id: "bl_1", name: "গদ্য অংশ" },
+                { id: "bl_2", name: "কবিতা অংশ" },
+                { id: "bl_3", name: "উপন্যাস ও নাটক" }
+            ],
+            english_1st: [
+                { id: "e1_1", name: "Reading Comprehension" },
+                { id: "e1_2", name: "Information Transfer" },
+                { id: "e1_3", name: "Summary Writing" }
+            ],
+            civics: [
+                { id: "civ_1", name: "রাষ্ট্র ও সরকারের মৌলিক ধারণা" },
+                { id: "civ_2", name: "সংবিধান ও সুশাসন" },
+                { id: "civ_3", name: "গণতন্ত্র ও নির্বাচন" }
+            ]
+        };
+
+        let currentSubject = "";
+        let currentTopic = { id: "", name: "" };
+
+        function renderCards(containerId, list) {
+            document.getElementById(containerId).innerHTML = list.map(s => `
+                <div class="subject-card" onclick="openChapters('${s.id}', '${s.name}')">
+                    <div class="subject-top"><div class="subject-circle">${s.icon}</div></div>
+                    <div class="subject-label">${s.name}</div>
+                </div>
+            `).join('');
+        }
+        renderCards('compulsoryGrid', compulsorySubjects);
+        renderCards('humanitiesGrid', humanitiesSubjects);
+
+        function openChapters(id, name) {
+            currentSubject = id;
+            document.getElementById('bookListView').classList.add('hidden');
+            document.getElementById('chapterView').classList.add('active');
+            document.getElementById('chapterSubjectName').innerText = name;
+
+            const topics = chaptersData[id] || [
+                { id: id + "_1", name: "অধ্যায় ১" },
+                { id: id + "_2", name: "অধ্যায় ২" },
+                { id: id + "_3", name: "অধ্যায় ৩" }
+            ];
+
+            document.getElementById('chapterList').innerHTML = topics.map(t => `
+                <button class="topic-pill ${t.rect ? 'rect' : ''}" onclick="openTopic('${t.id}', '${t.name}')">
+                    ${t.name}
+                </button>
+            `).join('');
+        }
+
+        function backToBookList() {
+            document.getElementById('chapterView').classList.remove('active');
+            document.getElementById('bookListView').classList.remove('hidden');
+        }
+
+        async function openTopic(topicId, topicName) {
+            currentTopic = { id: topicId, name: topicName };
+            document.getElementById('topicTitle').innerText = topicName;
+            const saved = await getPDF(topicId);
+            const content = document.getElementById('topicContent');
+
+            content.innerHTML = `
+                ${saved ? `
+                    <div class="subject-item" style="border:1.5px solid #2e7d32;">
+                        <div>✅ অফলাইনে সেভ আছে (${saved.name})</div>
+                        <button class="open-badge" onclick="openOfflinePDF('${saved.data}')">পড়ুন</button>
+                    </div>
+                ` : `<p style="font-size:13.5px;color:#666;margin-bottom:10px;">এই টপিকের PDF নিচের বাটন দিয়ে ফোনে সেভ করে অফলাইনে পড়া যাবে।</p>`}
+                <label class="offline-btn">
+                    📥 এই টপিকের PDF সেভ করুন
+                    <input type="file" accept="application/pdf" style="display:none;" onchange="handleFile(event, '${topicId}', '${topicName}')">
+                </label>
+            `;
+            openModal('topicModal');
+        }
+
+        function handleFile(e, id, name) {
+            const file = e.target.files[0];
+            if (file) savePDF(id, file, name);
+        }
+
+        // অন্যান্য লিস্ট ও GPA
+        document.getElementById('guideList').innerHTML = `<a href="#" class="subject-item"><span>বাংলা ব্যাকরণ গাইড</span><span class="open-badge">ওপেন</span></a>`;
+        document.getElementById('boardList').innerHTML = `<a href="#" class="subject-item"><span>ঢাকা বোর্ড প্রশ্ন (২০২৫)</span><span class="open-badge">ওপেন</span></a>`;
+        document.getElementById('syllabusList').innerHTML = `<a href="#" class="subject-item"><span>মানবিক সিলেবাস ২০২৬</span><span class="open-badge">ওপেন</span></a>`;
+
+        const gpaSubs = ["বাংলা", "ইংরেজি", "পৌরনীতি", "অর্থনীতি", "ইসলামের ইতিহাস", "আইসিটি"];
+        document.getElementById('gpaSubjects').innerHTML = gpaSubs.map((s, i) => `
+            <div class="gpa-row"><span>${s}</span><select id="g_${i}"><option value="5">A+ (5)</option><option value="4">A (4)</option><option value="3.5">A- (3.5)</option><option value="3">B (3)</option><option value="0">F (0)</option></select></div>
+        `).join('');
+        function calculateGPA() {
+            let t = 0;
+            gpaSubs.forEach((_, i) => t += parseFloat(document.getElementById('g_' + i).value));
+            document.getElementById('gpaResult').innerText = `GPA: ${(t / gpaSubs.length).toFixed(2)} 🎉`;
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // Service Worker রেজিস্টার
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+</html>
+
