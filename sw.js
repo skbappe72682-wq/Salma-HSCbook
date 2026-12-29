@@ -1,4 +1,4 @@
-const CACHE_NAME = "salma-hsc-v4";
+const CACHE_NAME = "salma-hsc-v5";
 const CORE_ASSETS = [
     "./",
     "./index.html",
