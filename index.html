@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Salma-HSC Book</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#3f51b5">
@@ -49,7 +49,7 @@
             z-index: 100;
         }
         .header-left { display: flex; align-items: center; gap: 14px; }
-        .menu-btn, .more-btn { background: none; border: none; color: white; cursor: pointer; }
+        .menu-btn, .more-btn { background: none; border: none; color: white; cursor: pointer; font-size: 20px; }
         .header-title { font-size: 20px; font-weight: 600; }
 
         /* মেইন গ্রিড */
@@ -116,33 +116,26 @@
             border-radius: 22px 22px 0 0;
             padding: 20px 16px; overflow-y: auto;
         }
-        .modal-content.full-height { height: 92vh; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .modal-content.full-height {
+            height: 92vh; max-height: 92vh; padding: 0;
+            overflow: hidden; display: flex; flex-direction: column;
+        }
         .modal-header {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 14px; padding-bottom: 10px;
+            margin-bottom: 14px; padding: 16px 16px 10px 16px;
             border-bottom: 1px solid var(--border-color);
-            padding: 16px 16px 10px 16px;
         }
         .modal-header h3 { font-size: 19px; color: var(--primary); }
         .close-btn { background: none; border: none; font-size: 26px; color: var(--text-color); cursor: pointer; }
 
-        /* বই সেকশন */
+        /* বই ও চ্যাপ্টার */
         .book-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
-        .section-label {
-            font-size: 15px; font-weight: 700; color: #1b5e20;
-            margin: 12px 0 8px 2px;
-        }
+        .section-label { font-size: 15px; font-weight: 700; color: #1b5e20; margin: 12px 0 8px 2px; }
         body.dark-mode .section-label { color: #66bb6a; }
-        .subject-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 12px; margin-bottom: 14px;
-        }
+        .subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
         .subject-card {
-            border: 1.5px solid var(--primary);
-            border-radius: 14px; overflow: hidden;
-            background: var(--card-bg);
-            display: flex; flex-direction: column; align-items: center;
-            cursor: pointer;
+            border: 1.5px solid var(--primary); border-radius: 14px; overflow: hidden;
+            background: var(--card-bg); display: flex; flex-direction: column; align-items: center; cursor: pointer;
         }
         .subject-top { width: 100%; padding: 14px 8px; display: flex; justify-content: center; }
         .subject-circle {
@@ -153,69 +146,212 @@
         }
         .subject-label {
             width: 100%; padding: 8px 6px; text-align: center;
-            font-size: 13.5px; font-weight: 600;
-            background-color: #a5d6c9; color: #0d221d;
+            font-size: 13.5px; font-weight: 600; background-color: #a5d6c9; color: #0d221d;
         }
-
-        /* ================= স্ক্রিনশটের মতো চ্যাপ্টার/টপিক ভিউ ================= */
         .chapter-view { display: none; flex-direction: column; height: 100%; }
         .chapter-view.active { display: flex; }
         .book-list-view.hidden { display: none; }
-
         .chapter-topbar {
-            background-color: #0b6648;
-            color: white;
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-shrink: 0;
+            background-color: #0b6648; color: white; padding: 14px 16px;
+            display: flex; align-items: center; gap: 14px; flex-shrink: 0;
         }
-        .back-btn {
-            background: none; border: none; color: white;
-            font-size: 24px; cursor: pointer; line-height: 1;
+        .back-btn { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .chapter-list { padding: 16px; overflow-y: auto; flex: 1; background: var(--bg-color); }
+        .topic-pill {
+            display: block; width: 100%; background-color: #7d98a6; color: #ffffff;
+            border: 2px solid #d9534f; border-radius: 999px;
+            padding: 13px 14px; margin-bottom: 14px; text-align: center;
+            font-size: 16px; font-weight: 500; cursor: pointer;
         }
-        .chapter-topbar h3 { font-size: 18px; font-weight: 600; }
-        .chapter-topbar p { font-size: 12.5px; opacity: 0.9; }
+        .topic-pill.rect { border-radius: 6px; }
 
-        .chapter-list {
-            padding: 16px;
-            overflow-y: auto;
-            flex: 1;
+        /* ================= 3D ফিজিক্যাল বুক রিডার ================= */
+        .reader-view {
+            display: none;
+            flex-direction: column;
+            height: 100%;
             background: var(--bg-color);
         }
-        .topic-pill {
-            display: block;
-            width: 100%;
-            background-color: #7d98a6;
-            color: #ffffff;
-            border: 2px solid #d9534f;
-            border-radius: 999px;
-            padding: 13px 14px;
-            margin-bottom: 14px;
-            text-align: center;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-            transition: transform 0.12s, background 0.2s;
+        .reader-view.active { display: flex; }
+
+        .reader-topbar {
+            background-color: #1c4e73;
+            color: white;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            z-index: 5;
         }
-        .topic-pill:active {
-            transform: scale(0.98);
-            background-color: #698594;
+        .reader-top-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        .topic-pill.rect {
-            border-radius: 6px;
+        .reader-top-left h3 { font-size: 17px; font-weight: 600; line-height: 1.2; }
+        .reader-top-left p { font-size: 12px; opacity: 0.85; }
+        .reader-actions { display: flex; align-items: center; gap: 14px; }
+        .reader-icon-btn {
+            background: none; border: none; color: white;
+            font-size: 19px; cursor: pointer; padding: 2px;
         }
 
-        /* টপিক ডিটেইল ও অফলাইন বাটন */
-        .offline-btn {
-            display: block; width: 100%; padding: 11px;
-            background: #2e7d32; color: white;
-            border: none; border-radius: 10px;
-            font-size: 14.5px; font-weight: 600;
-            cursor: pointer; margin-bottom: 10px; text-align: center;
+        /* 3D স্টেজ */
+        .reader-stage {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #dfe6ee 0%, #b8c4d0 100%);
+            perspective: 1600px;
+            perspective-origin: 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            touch-action: pan-y;
+            user-select: none;
         }
+        body.dark-mode .reader-stage {
+            background: radial-gradient(circle at center, #1a1a24 0%, #09090d 100%);
+        }
+
+        .book-holder {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+        }
+
+        .page-sheet {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 4px 10px 10px 4px;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.25), 4px 4px 16px rgba(0,0,0,0.2);
+            transform-origin: left center;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+        .page-sheet img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #fff;
+            pointer-events: none;
+        }
+
+        /* প্লেসহোল্ডার পেজ (যদি ছবি এখনো গিটহাবে না থাকে) */
+        .page-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #fdfdfd;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            border-left: 8px solid #d5dde5;
+            box-shadow: inset 12px 0 18px -10px rgba(0,0,0,0.18);
+        }
+        .page-placeholder h4 {
+            font-size: 24px;
+            color: #1c4e73;
+            margin-bottom: 10px;
+        }
+        .page-placeholder p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+        .page-placeholder small {
+            margin-top: 18px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* ফ্লিপ করার সময় পাতার ছায়া ও বাঁক */
+        .page-sheet::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0.02) 25%, rgba(255,255,255,0.25) 85%, rgba(0,0,0,0.12));
+            pointer-events: none;
+        }
+        .flip-shadow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, rgba(0,0,0,0.45), rgba(0,0,0,0) 60%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        /* নিচের পেজিনেশন বার (স্ক্রিনশটের মতো) */
+        .reader-bottombar {
+            background: #f4f6f9;
+            border-top: 1px solid #d7dfe7;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+            z-index: 5;
+        }
+        body.dark-mode .reader-bottombar {
+            background: #1a1a24;
+            border-top-color: #2c2c3e;
+        }
+        .page-nav-btn {
+            background: #dbe4ee;
+            color: #1c4e73;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 20px;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        body.dark-mode .page-nav-btn {
+            background: #2b2b40;
+            color: #9fa8da;
+        }
+        .page-nav-btn:active { transform: scale(0.94); }
+        .page-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .page-pill {
+            flex: 1;
+            background: #e3ebf3;
+            color: #1c4e73;
+            border-radius: 18px;
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 16.5px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+        }
+        body.dark-mode .page-pill {
+            background: #2b2b40;
+            color: #c5cae9;
+        }
+
+        /* অন্যান্য */
         .subject-item {
             display: flex; justify-content: space-between; align-items: center;
             padding: 12px 14px; background: var(--icon-bg);
@@ -224,15 +360,8 @@
         }
         .open-badge {
             background: var(--primary); color: white;
-            padding: 4px 10px; border-radius: 8px; font-size: 12px;
-            border: none; cursor: pointer;
+            padding: 4px 10px; border-radius: 8px; font-size: 12px; border: none; cursor: pointer;
         }
-        .delete-btn {
-            background: #c62828; color: white; border: none;
-            padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
-        }
-
-        /* GPA ও সেটিংস */
         .gpa-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
         .gpa-row select { padding: 8px; border-radius: 8px; width: 48%; background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); }
         .gpa-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 600; }
@@ -285,10 +414,10 @@
         <div class="credit-copy">© ২০২৬ • Made with ❤️</div>
     </section>
 
-    <!-- বই মোডাল (মানবিক গ্রুপ + চ্যাপ্টার ভিউ) -->
+    <!-- বই মোডাল -->
     <div class="modal-overlay" id="bookModal">
         <div class="modal-content full-height">
-            <!-- ১ম ভিউ: সাবজেক্ট লিস্ট -->
+            <!-- সাবজেক্ট লিস্ট -->
             <div class="book-list-view" id="bookListView">
                 <div class="modal-header">
                     <h3>এইচ.এস.সি. মানবিক বই (২০২৬)</h3>
@@ -297,13 +426,12 @@
                 <div class="book-body">
                     <div class="section-label">📌 আবশ্যিক বিষয়</div>
                     <div class="subject-grid" id="compulsoryGrid"></div>
-
                     <div class="section-label">📚 মানবিক বিভাগীয় বিষয়</div>
                     <div class="subject-grid" id="humanitiesGrid"></div>
                 </div>
             </div>
 
-            <!-- ২য় ভিউ: চ্যাপ্টার/টপিক লিস্ট (স্ক্রিনশটের ডিজাইন) -->
+            <!-- চ্যাপ্টার লিস্ট -->
             <div class="chapter-view" id="chapterView">
                 <div class="chapter-topbar">
                     <button class="back-btn" onclick="backToBookList()">←</button>
@@ -314,17 +442,36 @@
                 </div>
                 <div class="chapter-list" id="chapterList"></div>
             </div>
-        </div>
-    </div>
 
-    <!-- টপিক অ্যাকশন মোডাল -->
-    <div class="modal-overlay" id="topicModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="topicTitle">টপিক</h3>
-                <button class="close-btn" onclick="closeModal('topicModal')">&times;</button>
+            <!-- ফিজিক্যাল বুক পেজ রিডার -->
+            <div class="reader-view" id="readerView">
+                <div class="reader-topbar">
+                    <div class="reader-top-left">
+                        <button class="back-btn" onclick="backToChapters()">←</button>
+                        <div>
+                            <h3 id="readerTitle">বাংলা উচ্চারণের নিয়ম</h3>
+                            <p id="readerSubtitle">একাদশ-দ্বাদশ ও...</p>
+                        </div>
+                    </div>
+                    <div class="reader-actions">
+                        <button class="reader-icon-btn" title="রিফ্রেশ" onclick="renderBookSpread(currentPageIndex, false)">↻</button>
+                        <button class="reader-icon-btn" title="ডার্ক মোড" onclick="document.body.classList.toggle('dark-mode')">🌙</button>
+                        <button class="reader-icon-btn" title="সেটিংস" onclick="openModal('settingsModal')">⋮</button>
+                    </div>
+                </div>
+
+                <!-- 3D স্টেজ -->
+                <div class="reader-stage" id="readerStage">
+                    <div class="book-holder" id="bookHolder"></div>
+                </div>
+
+                <!-- নিচের পেজ কন্ট্রোল -->
+                <div class="reader-bottombar">
+                    <button class="page-nav-btn" id="prevPageBtn" onclick="flipPage(-1)">‹</button>
+                    <select class="page-pill" id="pageSelect" onchange="jumpToPage(parseInt(this.value,10))"></select>
+                    <button class="page-nav-btn" id="nextPageBtn" onclick="flipPage(1)">›</button>
+                </div>
             </div>
-            <div id="topicContent"></div>
         </div>
     </div>
 
@@ -337,45 +484,12 @@
         <div class="modal-content">
             <div class="modal-header"><h3>সেটিংস</h3><button class="close-btn" onclick="closeModal('settingsModal')">&times;</button></div>
             <div class="setting-item"><span>ডার্ক মোড</span><input type="checkbox" onchange="document.body.classList.toggle('dark-mode')"></div>
-            <div class="setting-item"><span>অফলাইন স্ট্যাটাস</span><span id="offlineStatus">রেডি ✅</span></div>
+            <div class="setting-item"><span>অফলাইন স্ট্যাটাস</span><span>রেডি ✅</span></div>
         </div>
     </div>
 
     <script>
-        // ================= IndexedDB (অফলাইন PDF সেভ) =================
-        let db;
-        const req = indexedDB.open("SalmaHSC_DB", 1);
-        req.onupgradeneeded = e => {
-            db = e.target.result;
-            if (!db.objectStoreNames.contains("pdfs")) db.createObjectStore("pdfs", { keyPath: "id" });
-        };
-        req.onsuccess = e => { db = e.target.result; };
-
-        function savePDF(id, file, title) {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const tx = db.transaction("pdfs", "readwrite");
-                tx.objectStore("pdfs").put({ id, name: file.name, title, data: reader.result });
-                tx.oncomplete = () => { alert("✅ অফলাইনে সেভ হয়েছে!"); openTopic(currentTopic.id, currentTopic.name); };
-            };
-            reader.readAsDataURL(file);
-        }
-        function getPDF(id) {
-            return new Promise(res => {
-                if (!db) return res(null);
-                const r = db.transaction("pdfs", "readonly").objectStore("pdfs").get(id);
-                r.onsuccess = () => res(r.result || null);
-            });
-        }
-        function openOfflinePDF(base64) {
-            const byteString = atob(base64.split(',')[1]);
-            const mime = base64.split(',')[0].split(':')[1].split(';')[0];
-            const ia = new Uint8Array(byteString.length);
-            for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
-            window.open(URL.createObjectURL(new Blob([ia], { type: mime })), "_blank");
-        }
-
-        // ================= মানবিক গ্রুপের বিষয় ও চ্যাপ্টার ডাটা =================
+        // ================= মানবিক গ্রুপের ডাটা =================
         const compulsorySubjects = [
             { id: "bangla_grammar", name: "বাংলা ব্যাকরণ", icon: "অ" },
             { id: "bangla_lit", name: "বাংলা সাহিত্য", icon: "অ" },
@@ -399,43 +513,49 @@
             { id: "agriculture", name: "কৃষি শিক্ষা", icon: "🌱" }
         ];
 
-        // প্রতিটি বইয়ের ভেতরের টপিক (স্ক্রিনশট অনুযায়ী বাংলা ব্যাকরণসহ)
+        // প্রতিটি টপিকের মোট পৃষ্ঠা সংখ্যা ও ছবির ফোল্ডার
+        // গিটহাবে pages/bangla-uccharon/1.jpg ... 12.jpg রাখলেই ছবি আসবে
+        const topicPageConfig = {
+            bg_1: { totalPages: 12, folder: "./pages/bangla-uccharon/" }, // বাংলা উচ্চারণের নিয়ম (১২ পৃষ্ঠা)
+            bg_2: { totalPages: 8, folder: "./pages/bangla-banান/" },
+            bg_3: { totalPages: 6, folder: "./pages/bakoron-shroni/" },
+            bg_4: { totalPages: 6, folder: "./pages/bakyatotto/" },
+            bg_5: { totalPages: 5, folder: "./pages/opoproyog/" },
+            bg_6: { totalPages: 4, folder: "./pages/paribhashik/" }
+        };
+
         const chaptersData = {
             bangla_grammar: [
-                { id: "bg_1", name: "বাংলা উচ্চারণের নিয়ম", rect: false },
-                { id: "bg_2", name: "বাংলা বানানের নিয়ম", rect: true },
-                { id: "bg_3", name: "বাংলা ভাষার ব্যাকরণিক শ্রেণি", rect: false },
-                { id: "bg_4", name: "বাক্যতত্ত্ব", rect: false },
-                { id: "bg_5", name: "বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", rect: false },
-                { id: "bg_6", name: "পারিভাষিক শব্দ", rect: false },
-                { id: "bg_7", name: "উৎসর্গ, প্রত্যয় ও সমাস", rect: false },
-                { id: "bg_8", name: "দিনলিপি/অভিজ্ঞতা/ভরণ/প্রতিবেদন", rect: false },
-                { id: "bg_9", name: "বৈদ্যুতিন চিঠি/খুদে বার্তা", rect: false },
-                { id: "bg_10", name: "পত্রলিখন", rect: false },
-                { id: "bg_11", name: "আবেদনপত্র লিখন", rect: false },
-                { id: "bg_12", name: "সারাংশ/ভাবসম্প্রসারণ", rect: false },
-                { id: "bg_13", name: "খুদেগল্প রচনা/সংলাপ রচনা", rect: false },
-                { id: "bg_14", name: "প্রবন্ধ রচনা", rect: false }
+                { id: "bg_1", name: "বাংলা উচ্চারণের নিয়ম", rect: false, pages: 12, folder: "./pages/bangla-uccharon/" },
+                { id: "bg_2", name: "বাংলা বানানের নিয়ম", rect: true, pages: 8, folder: "./pages/bangla-banan/" },
+                { id: "bg_3", name: "বাংলা ভাষার ব্যাকরণিক শ্রেণি", rect: false, pages: 6, folder: "./pages/bakoron-shroni/" },
+                { id: "bg_4", name: "বাক্যতত্ত্ব", rect: false, pages: 6, folder: "./pages/bakyatotto/" },
+                { id: "bg_5", name: "বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", rect: false, pages: 5, folder: "./pages/opoproyog/" },
+                { id: "bg_6", name: "পারিভাষিক শব্দ", rect: false, pages: 4, folder: "./pages/paribhashik/" },
+                { id: "bg_7", name: "উৎসর্গ, প্রত্যয় ও সমাস", rect: false, pages: 4, folder: "./pages/somas/" },
+                { id: "bg_8", name: "দিনলিপি/অভিজ্ঞতা/ভরণ/প্রতিবেদন", rect: false, pages: 4, folder: "./pages/dinolipi/" },
+                { id: "bg_9", name: "বৈদ্যুতিন চিঠি/খুদে বার্তা", rect: false, pages: 3, folder: "./pages/email/" },
+                { id: "bg_10", name: "পত্রলিখন", rect: false, pages: 4, folder: "./pages/potro/" },
+                { id: "bg_11", name: "আবেদনপত্র লিখন", rect: false, pages: 3, folder: "./pages/abedon/" },
+                { id: "bg_12", name: "সারাংশ/ভাবসম্প্রসারণ", rect: false, pages: 4, folder: "./pages/saransho/" },
+                { id: "bg_13", name: "খুদেগল্প রচনা/সংলাপ রচনা", rect: false, pages: 3, folder: "./pages/golpo/" },
+                { id: "bg_14", name: "প্রবন্ধ রচনা", rect: false, pages: 4, folder: "./pages/probondho/" }
             ],
             bangla_lit: [
-                { id: "bl_1", name: "গদ্য অংশ" },
-                { id: "bl_2", name: "কবিতা অংশ" },
-                { id: "bl_3", name: "উপন্যাস ও নাটক" }
-            ],
-            english_1st: [
-                { id: "e1_1", name: "Reading Comprehension" },
-                { id: "e1_2", name: "Information Transfer" },
-                { id: "e1_3", name: "Summary Writing" }
+                { id: "bl_1", name: "গদ্য অংশ", pages: 10, folder: "./pages/bangla-goddo/" },
+                { id: "bl_2", name: "কবিতা অংশ", pages: 10, folder: "./pages/bangla-kobita/" },
+                { id: "bl_3", name: "উপন্যাস ও নাটক", pages: 6, folder: "./pages/bangla-uponnash/" }
             ],
             civics: [
-                { id: "civ_1", name: "রাষ্ট্র ও সরকারের মৌলিক ধারণা" },
-                { id: "civ_2", name: "সংবিধান ও সুশাসন" },
-                { id: "civ_3", name: "গণতন্ত্র ও নির্বাচন" }
+                { id: "civ_1", name: "রাষ্ট্র ও সরকারের মৌলিক ধারণা", pages: 8, folder: "./pages/civics-1/" },
+                { id: "civ_2", name: "সংবিধান ও সুশাসন", pages: 8, folder: "./pages/civics-2/" }
             ]
         };
 
-        let currentSubject = "";
-        let currentTopic = { id: "", name: "" };
+        let currentSubjectName = "";
+        let currentTopic = { id: "", name: "", pages: 1, folder: "" };
+        let currentPageIndex = 0;
+        let isFlipping = false;
 
         function renderCards(containerId, list) {
             document.getElementById(containerId).innerHTML = list.map(s => `
@@ -449,19 +569,18 @@
         renderCards('humanitiesGrid', humanitiesSubjects);
 
         function openChapters(id, name) {
-            currentSubject = id;
+            currentSubjectName = name;
             document.getElementById('bookListView').classList.add('hidden');
+            document.getElementById('readerView').classList.remove('active');
             document.getElementById('chapterView').classList.add('active');
             document.getElementById('chapterSubjectName').innerText = name;
 
             const topics = chaptersData[id] || [
-                { id: id + "_1", name: "অধ্যায় ১" },
-                { id: id + "_2", name: "অধ্যায় ২" },
-                { id: id + "_3", name: "অধ্যায় ৩" }
+                { id: id + "_1", name: "অধ্যায় ১", pages: 4, folder: "./pages/default/" }
             ];
 
             document.getElementById('chapterList').innerHTML = topics.map(t => `
-                <button class="topic-pill ${t.rect ? 'rect' : ''}" onclick="openTopic('${t.id}', '${t.name}')">
+                <button class="topic-pill ${t.rect ? 'rect' : ''}" onclick="openReader('${t.id}', '${t.name}', ${t.pages}, '${t.folder}')">
                     ${t.name}
                 </button>
             `).join('');
@@ -472,31 +591,270 @@
             document.getElementById('bookListView').classList.remove('hidden');
         }
 
-        async function openTopic(topicId, topicName) {
-            currentTopic = { id: topicId, name: topicName };
-            document.getElementById('topicTitle').innerText = topicName;
-            const saved = await getPDF(topicId);
-            const content = document.getElementById('topicContent');
+        function backToChapters() {
+            document.getElementById('readerView').classList.remove('active');
+            document.getElementById('chapterView').classList.add('active');
+        }
 
-            content.innerHTML = `
-                ${saved ? `
-                    <div class="subject-item" style="border:1.5px solid #2e7d32;">
-                        <div>✅ অফলাইনে সেভ আছে (${saved.name})</div>
-                        <button class="open-badge" onclick="openOfflinePDF('${saved.data}')">পড়ুন</button>
-                    </div>
-                ` : `<p style="font-size:13.5px;color:#666;margin-bottom:10px;">এই টপিকের PDF নিচের বাটন দিয়ে ফোনে সেভ করে অফলাইনে পড়া যাবে।</p>`}
-                <label class="offline-btn">
-                    📥 এই টপিকের PDF সেভ করুন
-                    <input type="file" accept="application/pdf" style="display:none;" onchange="handleFile(event, '${topicId}', '${topicName}')">
-                </label>
+        // ================= ফিজিক্যাল বুক রিডার ও 3D ফ্লিপ =================
+        function openReader(id, name, pages, folder) {
+            currentTopic = { id, name, pages, folder };
+            currentPageIndex = 0;
+            document.getElementById('chapterView').classList.remove('active');
+            document.getElementById('readerView').classList.add('active');
+            document.getElementById('readerTitle').innerText = name;
+            document.getElementById('readerSubtitle').innerText = `${currentSubjectName} • একাদশ-দ্বাদশ ও...`;
+
+            renderBookSpread(currentPageIndex, false);
+        }
+
+        function makePageElement(pageNumber) {
+            const imgSrc = `${currentTopic.folder}${pageNumber}.jpg`;
+            return `
+                <div class="page-placeholder" id="ph_${pageNumber}">
+                    <h4>পৃষ্ঠা ${pageNumber} / ${currentTopic.pages}</h4>
+                    <p><strong>${currentTopic.name}</strong><br>এই পৃষ্ঠার ছবি এখনো গিটহাবে যোগ করা হয়নি।</p>
+                    <small>ফাইল পাথ: ${imgSrc}</small>
+                </div>
+                <img src="${imgSrc}" alt="পৃষ্ঠা ${pageNumber}" style="display:none;"
+                     onload="this.style.display='block'; document.getElementById('ph_${pageNumber}').style.display='none';"
+                     onerror="this.style.display='none';">
             `;
-            openModal('topicModal');
         }
 
-        function handleFile(e, id, name) {
-            const file = e.target.files[0];
-            if (file) savePDF(id, file, name);
+        function renderBookSpread(pageIdx, animateFlipDir = 0) {
+            const holder = document.getElementById('bookHolder');
+            const pageNum = pageIdx + 1;
+            const total = currentTopic.pages;
+
+            // আন্ডারলাইং পেজ (সবসময় বর্তমান পেজ দেখাবে)
+            holder.innerHTML = `
+                <div class="page-sheet" id="underSheet">
+                    ${makePageElement(pageNum)}
+                </div>
+            `;
+
+            // পেজিনেশন ড্রপডাউন আপডেট
+            const select = document.getElementById('pageSelect');
+            select.innerHTML = Array.from({ length: total }, (_, i) =>
+                `<option value="${i}" ${i === pageIdx ? 'selected' : ''}>পৃষ্ঠা ${i + 1} / ${total} ▾</option>`
+            ).join('');
+
+            document.getElementById('prevPageBtn').disabled = pageIdx === 0;
+            document.getElementById('nextPageBtn').disabled = pageIdx === total - 1;
+
+            // 3D ফ্লিপ অ্যানিমেশন (পরের পেজে বা আগের পেজে যাওয়ার সময়)
+            if (animateFlipDir !== 0) {
+                if (animateFlipDir > 0) {
+                    // পরের পেজ: বর্তমান/আগের পেজ ডান থেকে বামে উল্টে যাবে
+                    const flippingSheet = document.createElement('div');
+                    flippingSheet.className = 'page-sheet';
+                    flippingSheet.innerHTML = makePageElement(pageNum - 1) + `<div class="flip-shadow" id="flipSh"></div>`;
+                    holder.appendChild(flippingSheet);
+
+                    flippingSheet.style.transition = 'transform 0.55s cubic-bezier(0.645, 0.045, 0.355, 1)';
+                    flippingSheet.style.zIndex = '5';
+
+                    requestAnimationFrame(() => {
+                        flippingSheet.style.transform = 'rotateY(-105deg)';
+                        flippingSheet.style.boxShadow = '-18px 0 28px rgba(0,0,0,0.45)';
+                        const sh = flippingSheet.querySelector('.flip-shadow');
+                        if (sh) sh.style.opacity = '1';
+                    });
+
+                    setTimeout(() => { flippingSheet.remove(); }, 580);
+                } else {
+                    // আগের পেজ: আগের পেজটি বাম থেকে ডানে ফিরে এসে বর্তমান পেজ ঢেকে দেবে
+                    const flippingSheet = document.createElement('div');
+                    flippingSheet.className = 'page-sheet';
+                    flippingSheet.innerHTML = makePageElement(pageNum) + `<div class="flip-shadow" id="flipSh" style="opacity:1;"></div>`;
+                    flippingSheet.style.zIndex = '5';
+                    flippingSheet.style.transform = 'rotateY(-105deg)';
+                    flippingSheet.style.boxShadow = '-18px 0 28px rgba(0,0,0,0.45)';
+                    holder.appendChild(flippingSheet);
+
+                    requestAnimationFrame(() => {
+                        flippingSheet.style.transition = 'transform 0.55s cubic-bezier(0.645, 0.045, 0.355, 1)';
+                        flippingSheet.style.transform = 'rotateY(0deg)';
+                        flippingSheet.style.boxShadow = '4px 4px 16px rgba(0,0,0,0.2)';
+                        const sh = flippingSheet.querySelector('.flip-shadow');
+                        if (sh) sh.style.opacity = '0';
+                    });
+
+                    setTimeout(() => { flippingSheet.remove(); }, 580);
+                }
+            }
         }
+
+        function flipPage(step) {
+            if (isFlipping) return;
+            const nextIdx = currentPageIndex + step;
+            if (nextIdx < 0 || nextIdx >= currentTopic.pages) return;
+
+            isFlipping = true;
+            const dir = step > 0 ? 1 : -1;
+            const prevNum = currentPageIndex + 1;
+            const newNum = nextIdx + 1;
+            const holder = document.getElementById('bookHolder');
+
+            // আগে থেকে বর্তমান ও পরের পেজ সাজিয়ে 3D ফ্লিপ চালানো
+            if (dir > 0) {
+                // পরের পেজ আন্ডারে থাকবে, আর আগের পেজটি ডান-থেকে-বামে ঘুরবে
+                holder.innerHTML = `
+                    <div class="page-sheet" id="underSheet">${makePageElement(newNum)}</div>
+                    <div class="page-sheet" id="flipSheet" style="z-index:5;">
+                        ${makePageElement(prevNum)}
+                        <div class="flip-shadow" id="flipSh"></div>
+                    </div>
+                `;
+                const sheet = document.getElementById('flipSheet');
+                const sh = document.getElementById('flipSh');
+                requestAnimationFrame(() => {
+                    sheet.style.transition = 'transform 0.55s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.55s';
+                    sheet.style.transform = 'rotateY(-105deg)';
+                    sheet.style.boxShadow = '-18px 0 28px rgba(0,0,0,0.45)';
+                    if (sh) sh.style.opacity = '1';
+                });
+            } else {
+                // আগের পেজটি বাম দিক থেকে ফিরে এসে বর্তমান পেজটি ঢেকে দেবে
+                holder.innerHTML = `
+                    <div class="page-sheet" id="underSheet">${makePageElement(prevNum)}</div>
+                    <div class="page-sheet" id="flipSheet" style="z-index:5; transform: rotateY(-105deg); box-shadow: -18px 0 28px rgba(0,0,0,0.45);">
+                        ${makePageElement(newNum)}
+                        <div class="flip-shadow" id="flipSh" style="opacity:1;"></div>
+                    </div>
+                `;
+                const sheet = document.getElementById('flipSheet');
+                const sh = document.getElementById('flipSh');
+                requestAnimationFrame(() => {
+                    sheet.style.transition = 'transform 0.55s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.55s';
+                    sheet.style.transform = 'rotateY(0deg)';
+                    sheet.style.boxShadow = '4px 4px 16px rgba(0,0,0,0.2)';
+                    if (sh) sh.style.opacity = '0';
+                });
+            }
+
+            currentPageIndex = nextIdx;
+            const select = document.getElementById('pageSelect');
+            select.value = currentPageIndex;
+            document.getElementById('prevPageBtn').disabled = currentPageIndex === 0;
+            document.getElementById('nextPageBtn').disabled = currentPageIndex === currentTopic.pages - 1;
+
+            setTimeout(() => {
+                holder.innerHTML = `<div class="page-sheet" id="underSheet">${makePageElement(currentPageIndex + 1)}</div>`;
+                isFlipping = false;
+            }, 570);
+        }
+
+        function jumpToPage(idx) {
+            if (idx === currentPageIndex) return;
+            const dir = idx > currentPageIndex ? 1 : -1;
+            if (Math.abs(idx - currentPageIndex) === 1) {
+                flipPage(dir);
+            } else {
+                currentPageIndex = idx;
+                renderBookSpread(currentPageIndex, 0);
+            }
+        }
+
+        // ================= মোবাইলে বাম/ডান Swipe (Live Drag + Flip) =================
+        const stage = document.getElementById('readerStage');
+        let touchStartX = 0, touchStartY = 0, isDragging = false, isHorizontalSwipe = null, liveSheet = null;
+
+        stage.addEventListener('touchstart', (e) => {
+            if (isFlipping || e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isDragging = true;
+            isHorizontalSwipe = null;
+            liveSheet = null;
+        }, { passive: true });
+
+        stage.addEventListener('touchmove', (e) => {
+            if (!isDragging || isFlipping) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+
+            if (isHorizontalSwipe === null) {
+                if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
+                    isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+                }
+            }
+            if (!isHorizontalSwipe) return;
+
+            const holder = document.getElementById('bookHolder');
+            const progress = Math.min(1, Math.abs(dx) / (window.innerWidth * 0.65));
+
+            if (dx < 0 && currentPageIndex < currentTopic.pages - 1) {
+                // বাম দিকে টানছি -> পরের পেজ আসবে
+                if (!liveSheet) {
+                    holder.innerHTML = `
+                        <div class="page-sheet">${makePageElement(currentPageIndex + 2)}</div>
+                        <div class="page-sheet" id="dragSheet" style="z-index:5;">
+                            ${makePageElement(currentPageIndex + 1)}
+                            <div class="flip-shadow" id="dragSh"></div>
+                        </div>
+                    `;
+                    liveSheet = document.getElementById('dragSheet');
+                }
+                liveSheet.style.transition = 'none';
+                liveSheet.style.transform = `rotateY(${-105 * progress}deg)`;
+                const sh = document.getElementById('dragSh');
+                if (sh) sh.style.opacity = progress;
+            } else if (dx > 0 && currentPageIndex > 0) {
+                // ডান দিকে টানছি -> আগের পেজ ফিরে আসবে
+                if (!liveSheet) {
+                    holder.innerHTML = `
+                        <div class="page-sheet">${makePageElement(currentPageIndex + 1)}</div>
+                        <div class="page-sheet" id="dragSheet" style="z-index:5;">
+                            ${makePageElement(currentPageIndex)}
+                            <div class="flip-shadow" id="dragSh"></div>
+                        </div>
+                    `;
+                    liveSheet = document.getElementById('dragSheet');
+                }
+                liveSheet.style.transition = 'none';
+                liveSheet.style.transform = `rotateY(${-105 * (1 - progress)}deg)`;
+                const sh = document.getElementById('dragSh');
+                if (sh) sh.style.opacity = 1 - progress;
+            }
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const dx = (e.changedTouches ? e.changedTouches[0].clientX : touchStartX) - touchStartX;
+            const threshold = Math.min(75, window.innerWidth * 0.22);
+
+            if (isHorizontalSwipe) {
+                if (dx < -threshold && currentPageIndex < currentTopic.pages - 1) {
+                    // Swipe Left -> Next page (3D flip complete)
+                    if (liveSheet) {
+                        liveSheet.style.transition = 'transform 0.25s ease-out';
+                        liveSheet.style.transform = 'rotateY(-105deg)';
+                    }
+                    setTimeout(() => {
+                        currentPageIndex++;
+                        renderBookSpread(currentPageIndex, 0);
+                    }, 240);
+                } else if (dx > threshold && currentPageIndex > 0) {
+                    // Swipe Right -> Prev page (3D flip complete)
+                    if (liveSheet) {
+                        liveSheet.style.transition = 'transform 0.25s ease-out';
+                        liveSheet.style.transform = 'rotateY(0deg)';
+                    }
+                    setTimeout(() => {
+                        currentPageIndex--;
+                        renderBookSpread(currentPageIndex, 0);
+                    }, 240);
+                } else {
+                    // Snap back
+                    renderBookSpread(currentPageIndex, 0);
+                }
+            }
+            liveSheet = null;
+            isHorizontalSwipe = null;
+        });
 
         // অন্যান্য লিস্ট ও GPA
         document.getElementById('guideList').innerHTML = `<a href="#" class="subject-item"><span>বাংলা ব্যাকরণ গাইড</span><span class="open-badge">ওপেন</span></a>`;
@@ -516,11 +874,9 @@
         function openModal(id) { document.getElementById(id).classList.add('active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-        // Service Worker রেজিস্টার
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('./sw.js');
         }
     </script>
 </body>
 </html>
-
