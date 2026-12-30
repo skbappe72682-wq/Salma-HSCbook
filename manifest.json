@@ -1,13 +1,32 @@
-json
 {
-  "name": "Salma-HSC Book",
-  "short_name": "Salma HSC",
+  "id": "./",
+  "name": "Salma's Class Guide & Book",
+  "short_name": "Salma's Book",
+  "description": "Your Personal Study Library 📚",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#3f51b5",
   "icons": [
-    { "src": "./salma.jpg", "sizes": "192x192", "type": "image/jpeg" }
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
-
